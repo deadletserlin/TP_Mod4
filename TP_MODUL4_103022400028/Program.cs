@@ -1,33 +1,31 @@
 ﻿using System;
 using System.Collections.Generic;
-
-class KodePos
+using System.Text;
+using TP_MODUL4_103022400028;
+namespace TP_MODUL4_103022400028
 {
-    private Dictionary<string, int> kodePosTable = new Dictionary<string, int>()
+    class Program
     {
-        {"Batununggal", 40266},
-        {"Kujangsari", 40287},
-        {"Mengger", 40267},
-        {"Wates", 40256},
-        {"Cijaura", 40287},
-        {"Jatisari", 40286},
-        {"Margasari", 40286},
-        {"Sekejati", 40286},
-        {"Kebonwaru", 40272},
-        {"Maleer", 40274}
-    };
+        static void Main(string[] args)
+        {
+            KodePos kode = new KodePos();
 
-    public int getKodePos(string kelurahan)
-    {
-        return kodePosTable[kelurahan];
-    }
-}
+            Console.WriteLine("Kode Pos Batununggal: " + kode.getKodePos("Batununggal"));
+            Console.WriteLine("Kode Pos Kujangsari: " + kode.getKodePos("Kujangsari"));
+            Console.WriteLine("Kode Pos Mengger: " + kode.getKodePos("Mengger"));
+            Console.WriteLine("Kode Pos Wates: " + kode.getKodePos("Wates"));
+            Console.WriteLine("Kode Pos Cijaura: " + kode.getKodePos("Cijaura"));
+            Console.WriteLine("Kode Pos Jatisari: " + kode.getKodePos("Jatisari"));
+            Console.WriteLine("Kode Pos Margasari: " + kode.getKodePos("Margasari"));
+            Console.WriteLine("Kode Pos Sekejati: " + kode.getKodePos("Sekejati"));
+            Console.WriteLine("Kode Pos Kebonwaru: " + kode.getKodePos("Kebonwaru"));
+            Console.WriteLine("Kode Pos Maleer: " + kode.getKodePos("Maleer"));
 
-class Program
-{
-    static void Main()
-    {
-        KodePos kp = new KodePos();
-        Console.WriteLine(kp.getKodePos("Batununggal"));
+            DoorMachine pintu = new DoorMachine();
+            pintu.BukaPintu();
+            pintu.KunciPintu();
+            pintu.KunciPintu();
+            pintu.BukaPintu();
+        }
     }
 }
